@@ -459,6 +459,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "hexu-update-api"
+version = "0.1.0"
+dependencies = [
+ "hexu-plugin-api",
+]
+
+[[package]]
+name = "hexu-update-policy-plugin"
+version = "0.1.0"
+dependencies = [
+ "hexu-plugin-api",
+ "hexu-update-api",
+]
+
+[[package]]
 name = "hexu-usage-api"
 version = "0.1.0"
 dependencies = [

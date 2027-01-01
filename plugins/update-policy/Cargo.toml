@@ -1,0 +1,11 @@
+[package]
+name = "hexu-update-policy-plugin"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-update-api = { path = "../../crates/hexu-update-api" }
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }

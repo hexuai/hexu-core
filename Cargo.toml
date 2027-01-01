@@ -23,6 +23,8 @@ members = [
     "crates/hexu-network",
     "crates/hexu-origin",
     "plugins/origin",
+    "crates/hexu-update-api",
+    "plugins/update-policy",
     "crates/hexu-turbopaseo",
 ]
 

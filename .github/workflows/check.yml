@@ -18,6 +18,8 @@ jobs:
       - run: cargo fmt --all --check
       - name: Deterministic reconnect simulation
         run: cargo test --locked -p hexu-core --no-default-features --test dst
+      - name: Deterministic update policy simulation
+        run: cargo test --locked -p hexu-update-policy-plugin --test dst
       - run: cargo test --locked --workspace --all-features
 
   anneal:
@@ -33,3 +35,5 @@ jobs:
         run: |
           mkdir -p target
           cargo anneal verify --request plugins/origin/anneal.json --receipt-out target/origin-receipt.json
+      - name: Verify background update eligibility
+        run: cargo anneal verify --request plugins/update-policy/anneal.json --receipt-out target/update-receipt.json

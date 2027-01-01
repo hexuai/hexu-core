@@ -8,6 +8,7 @@ the hexu-core checkout.
 | --- | --- |
 | crates/hexu-core | Public facade with network, origin, projection and paseo features |
 | crates/hexu-origin, plugins/origin | Required public origin contract and built-in gateway validation plugin |
+| crates/hexu-update-api, plugins/update-policy | UI background update and rollback eligibility |
 | crates/hexu-domain, hexu-backend-api, hexu-auth | Origin and scoped IDs, routing, grants |
 | crates/hexu-events, hexu-network, hexu-config | Projections, WebSockets and shared settings |
 | crates/hexu-turbopaseo | Existing JSON models, TP1 and TP3 client codecs and local headers kept together for parity |
@@ -38,6 +39,12 @@ The server reads `HEXU_GATEWAY_PUBLIC_URL` and keeps its existing errors,
 bind address and logging. It pins the contract, plugin API and provider to
 one Git revision. Reverting the server integration restores its old parser
 without a data migration.
+
+The desktop host requires `updates.background` v1 for automatic update
+work. Its built-in [policy](../plugins/update-policy/src/policy.rs) keeps
+benchmarks and scripted sessions isolated. The UI owns process flags, user
+preferences, scheduling, downloads, health checks and rollback. If the
+service cannot start, leave background update work disabled.
 
 Use the [repository review](repository-review.md) to identify readers and the
 [process map](subsystems/processes.md) to identify lifetime and ownership.
