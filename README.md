@@ -4,6 +4,13 @@ Shared Rust contracts for hexu-server, hexu-cli, hexu-ui and future iOS and
 Android clients. This is a staging repository. Each existing implementation
 remains authoritative until its consumer migrates.
 
+## Architecture and diagrams
+
+- [System map, ownership, workers and events](docs/architecture.md)
+- [Paseo relay, Hexu relay, local access, SSH and Tailscale](docs/subsystems/connectivity.md)
+- [Execution environments and session migration](docs/subsystems/execution.md)
+- [Agent Computer Use, remote desktop and user takeover](docs/subsystems/desktop.md)
+
 ## Choosing features
 
 | Feature | Contents |
