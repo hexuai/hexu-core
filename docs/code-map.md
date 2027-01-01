@@ -21,12 +21,16 @@ without executing production workloads or auditing every line. Vendor trees,
 generated inputs and fixtures can contribute to counts. The five uninitialized
 submodules have entries only. Top-level mobile directories are empty. The
 native shells under hexu-ui/mobile are included. Line references can move
-as APEX lands changes in parallel.
+as the product repositories change.
 
-## Findings escalated to APEX
+## Resolved findings
 
-APEX acknowledged all four and assigned fixes. Validate the landed revisions
-and regression tests independently before closing these findings.
+All four fixes merged on 2027-01-01 UTC. See the [installer lock fix](https://github.com/hexuai/hexu/pull/465),
+[terminal host scoping](https://github.com/hexuai/hexu-cli/pull/37),
+[relay socket cleanup](https://github.com/hexuai/hexu-paseo/pull/78) and
+desktop package lookup changes in the [CLI](https://github.com/hexuai/hexu-cli/pull/38)
+and [installer](https://github.com/hexuai/hexu/pull/466). The table records
+the original failure modes and the checks to retain during migration.
 
 | Risk | Evidence and verification |
 | --- | --- |
