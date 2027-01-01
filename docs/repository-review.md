@@ -31,8 +31,8 @@ alias, cleanup, daybreak, subscriptions and yolo.
    backend, principal or grant scope, schema and epoch. Test two routes to
    one host, one route to two hosts, revoked access and stale reconnects.
 4. **Check both plugin roles against the shipped release.** UI fallback
-   Manager bundle version 10 and umbrella version 11 differ in four packed
-   files at review time. The memory file difference is a comment. A changed
+   Manager bundle version 10 and umbrella version 11 initially differed in four packed
+   files. UI revision `cac4b73` brought both to version 11 and only the manifest media field differs. A changed
    file alone does not establish a behavioral defect. The server packaging
    test expects a missing Paseo WASM bridge. Verify paired versions before
    enabling either role and keep the existing loader selectable.
@@ -109,8 +109,8 @@ cargo test --locked -p hexu-plugin-api --test examples -- --ignored
 ```
 
 The base sync and cross-language wire fixtures passed at review time. The
-optional UI settings comparison flags the missing `directory-shadows` entry
-and the changed `worktrees-root` description. The registration scripts and
+optional UI settings comparison still flags the missing `directory-shadows` entry
+after the `worktrees-root` description converged. The registration scripts and
 URL handler match across the three installer copies. The review script
 checks selected source pairs and file presence. Live process, deployment,
 schema and permission tests are separate migration gates.
