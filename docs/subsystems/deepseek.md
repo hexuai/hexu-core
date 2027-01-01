@@ -24,10 +24,10 @@ These counts are neither installed package totals nor runtime plugin counts.
 
 ```mermaid
 flowchart TB
-  profiles["Reviewed deployment and per-agent profiles"] --> graph["Resolve versioned providers"]
-  graph --> domain["Session, goal, plan and team services"]
-  graph --> IO["Persistence, attachments and spill"]
-  graph --> model["Model route, tools and budgets"]
+  profiles["Reviewed deployment and per-agent profiles"] --> resolver["Resolve versioned providers"]
+  resolver --> domain["Session, goal, plan and team services"]
+  resolver --> IO["Persistence, attachments and spill"]
+  resolver --> model["Model route, tools and budgets"]
   domain & IO --> views["Projections, query and search"]
   views --> context["Compacted context with evidence"]
   model --> context
