@@ -2,7 +2,7 @@
 //! The host owns this snapshot and must serialize changes with detach.
 use std::collections::{BTreeMap, BTreeSet};
 
-#[derive(Default)]
+#[derive(Debug, Default)]
 pub struct ActiveInstance {
     pub pinned: bool,
     /// Resolved provider instance IDs, including scope. Optional lookups are excluded.

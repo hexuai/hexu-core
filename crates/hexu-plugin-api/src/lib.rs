@@ -11,3 +11,4 @@ pub struct PluginRequirements {
 }
 pub mod adapters;
 pub mod lifecycle;
+pub mod registry;

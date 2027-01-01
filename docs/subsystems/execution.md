@@ -46,6 +46,8 @@ Keep provider job references opaque. Resolve credentials in the destination's
 authorized context. Do not store bearer credentials in handles or portable
 bundles. Preserve native status alongside normalized state where policy allows.
 
+## Execution states
+
 ```mermaid
 stateDiagram-v2
   [*] --> Queued

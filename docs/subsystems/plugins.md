@@ -118,3 +118,57 @@ Dispose registered tools, timers, UI slots and subscriptions with the owning
 instance. Use the same lifecycle at the host boundary for Rust, Wasm and
 sidecars. Actual unload may require restarting a process. This design does
 not embed the Cordis runtime or add DSH server compatibility.
+
+## Registry lifecycle
+
+The [Rust registry](../../crates/hexu-plugin-api/src/registry.rs) now resolves
+a deployment before startup. The host supplies one trusted deployment per
+isolation scope. Its instance IDs are local to that registry. Two instances
+of the same plugin can have different dependencies. The host derives these
+from the capabilities enabled for each instance.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Planning
+    Planning --> Rejected: invalid, missing, ambiguous or cyclic
+    Planning --> Mounting: providers first
+    Mounting --> Rollback: factory error
+    Rollback --> [*]: drop mounted handles in reverse
+    Mounting --> Active: all handles ready
+    Active --> Active: unload blocked by pin or dependent
+    Active --> Draining: stop new work
+    Draining --> Draining: existing lease still held
+    Draining --> Active: cancel drain
+    Draining --> Unloaded: release last lease and unload
+    Active --> Unloaded: direct unload with no blockers
+    Unloaded --> [*]
+```
+
+Inspect the [example deployment](../../fixtures/deployment.json) without
+executing plugin code.
+
+```sh
+cargo run --locked -p hexu-plugin-api --example plan -- fixtures/deployment.json
+```
+
+- A service matches an exact positive API version. Select a provider by
+  instance ID when several provide the same service. An optional service can
+  be absent. Ambiguity still requires a choice.
+- The mount callback receives required providers only. Optional services
+  are resolved through `Registry::service` after activation. Hold a provider
+  lease for the duration of background work. Dropping the last lease clone
+  releases the blocker. Draining removes the instance from new lookups.
+- The example's assistant and Manager require memory. Triage only requires
+  authorization. Unload both memory consumers before memory itself. The
+  optional search plugin may drain independently. Only deployment policy pins
+  the authorization service.
+- Give the registry owning handles whose destructors undo registrations.
+  Startup failure drops earlier handles in reverse order. Explicit unload
+  rechecks blockers while holding exclusive access. Host shutdown must drain
+  outstanding work before dropping the registry. This is a synchronous host
+  primitive. Dynamic library unloading, async teardown, restart supervision
+  and live deployment replacement remain host responsibilities.
+
+The design draws on [Cordis service resolution](https://github.com/cordiverse/cordis/blob/main/packages/core/src/reflect.ts)
+and [task and effect cleanup](https://github.com/cordiverse/cordis/blob/main/packages/core/src/fiber.ts).
+Hexu validates the graph up front and reports blocked unloads to the operator.

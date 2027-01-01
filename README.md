@@ -6,6 +6,8 @@ remains authoritative until its consumer migrates.
 
 ## Architecture and diagrams
 
+[Browse by detail level and revision](docs/diagrams.md)
+
 - [Workspace layout and migration gates](docs/development.md)
 - [CRIU checkpoint and restore](docs/subsystems/checkpoint.md)
 - [Plugin adapters and WASM](docs/subsystems/plugins.md)
@@ -20,7 +22,7 @@ remains authoritative until its consumer migrates.
 
 | Feature | Contents |
 | --- | --- |
-| Always available | Backend routing, scoped IDs, event envelope, capability policy CLI settings, runner preflight and plugin discovery |
+| Always available | Backend routing, scoped IDs, event envelope, capability policy, CLI settings, runner preflight, plugin discovery and dependency resolution |
 | `projection` (default) | Snapshot and event replay from hexu-server using Tokio sync |
 | `network` (default) | Async WebSocket client and upgraded server sockets, rustls and WebPKI roots |
 | `paseo` | Paseo JSON models and request builders, TP1/TP3 client codecs, local stream headers |

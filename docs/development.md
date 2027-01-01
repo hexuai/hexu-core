@@ -12,7 +12,7 @@ depends on this work. Build and test from the hexu-core checkout.
 | crates/hexu-turbopaseo | Existing JSON models, TP1 and TP3 client codecs and local headers kept together for parity |
 | crates/hexu-memory-api and plugins/memory | Scoped storage, optional search index and staged service |
 | crates/hexu-bot-api | Bot identity, scoped memory, worker targets, tool bindings, delivery keys and channel contracts |
-| crates/hexu-runner-api, hexu-plugin-api | Checkpoint eligibility and plugin metadata contracts |
+| crates/hexu-runner-api, hexu-plugin-api | Checkpoint eligibility, plugin metadata, scoped service plans and lifecycle checks |
 | crates/hexu-protocol, hexu-client, hexu-bindings | Reserved boundaries pending extraction |
 | adapters/paseo, ghostex, orca, openmausbot | Reserved backend adapter directories |
 

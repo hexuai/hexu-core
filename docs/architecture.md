@@ -1,8 +1,10 @@
 # Hexu architecture
 
+[Diagrams by detail level](diagrams.md) · [Implementation status](development.md)
+
 **Target design for incremental migration.** Today hexu-core is a Rust library.
 It contains routing contracts, capability checks, settings, optional projections,
-WebSockets and a Paseo client codec. The [README](../README.md) describes what
+WebSockets, a scoped plugin registry and a Paseo client codec. The [README](../README.md) describes what
 builds today. The native backend, standalone Rust runner, Hexu relay and native
 mobile bindings below are proposals. Existing applications keep working during
 extraction.

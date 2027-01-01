@@ -1,0 +1,33 @@
+{
+  "pins": ["policy"],
+  "instances": [
+    { "id": "policy", "plugin": "admission", "provides": { "authorize": 1 } },
+    { "id": "store", "plugin": "local-store", "provides": { "records": 1 } },
+    { "id": "search", "plugin": "local-search", "provides": { "search": 1 } },
+    {
+      "id": "memory",
+      "plugin": "memory",
+      "provides": { "memory": 1 },
+      "needs": {
+        "authorize": { "version": 1 },
+        "records": { "version": 1, "provider": "store" },
+        "search": { "version": 1, "optional": true }
+      }
+    },
+    {
+      "id": "manager",
+      "plugin": "manager",
+      "needs": { "memory": { "version": 1 } }
+    },
+    {
+      "id": "assistant",
+      "plugin": "bots",
+      "needs": { "memory": { "version": 1 }, "authorize": { "version": 1 } }
+    },
+    {
+      "id": "triage",
+      "plugin": "bots",
+      "needs": { "authorize": { "version": 1 } }
+    }
+  ]
+}
