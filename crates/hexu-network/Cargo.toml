@@ -1,0 +1,27 @@
+[package]
+name = "hexu-network"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[dependencies.tokio-tungstenite]
+version = "0.30"
+features = ["rustls-tls-webpki-roots"]
+
+[dependencies.rustls]
+version = "0.23"
+default-features = false
+features = ["ring", "std", "tls12"]
+
+[dependencies.futures-util]
+version = "0.3"
+features = ["sink"]
+
+[dependencies.tokio]
+version = "1"
+features = ["net"]

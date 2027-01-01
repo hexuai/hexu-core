@@ -73,6 +73,8 @@ a PTY, filesystem, network route or checkpoint from a provider name.
 
 ## Moving between agents and environments
 
+See [CRIU suspend and restore](checkpoint.md) for exact Linux process continuity across reboots and hosts.
+
 Treat a change of agent, provider, backend, host or environment as independent
 choices. Resolve moves using source export and target import capabilities.
 One shared bundle avoids a separate converter for every possible pair.
@@ -177,7 +179,7 @@ flowchart LR
   binding --> hosted["Optional provider terminal or viewer API"]
 ```
 
-Keep the worker attached for same-host reattachment. A compatible whole-VM
+Keep the worker attached for same-host reattachment. A verified CRIU tree with its dedicated PTY owner or a compatible whole-VM
 snapshot can include its guest terminals. For other moves offer a fresh shell
 in the mapped directory with labeled historical scrollback, or explicitly keep
 the original terminal attached to the old host. Never present scrollback as a

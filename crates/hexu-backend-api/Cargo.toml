@@ -1,0 +1,11 @@
+[package]
+name = "hexu-backend-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+hexu-auth = { path = "../hexu-auth" }
+hexu-domain = { path = "../hexu-domain" }

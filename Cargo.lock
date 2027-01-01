@@ -167,17 +167,118 @@ dependencies = [
 ]
 
 [[package]]
+name = "hexu-auth"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "hexu-backend-api"
+version = "0.1.0"
+dependencies = [
+ "hexu-auth",
+ "hexu-domain",
+ "serde",
+]
+
+[[package]]
+name = "hexu-bot-api"
+version = "0.1.0"
+dependencies = [
+ "hexu-domain",
+ "serde",
+]
+
+[[package]]
+name = "hexu-config"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "hexu-core"
 version = "0.1.0"
 dependencies = [
- "flate2",
  "futures-util",
- "jiff",
+ "hexu-auth",
+ "hexu-backend-api",
+ "hexu-bot-api",
+ "hexu-config",
+ "hexu-domain",
+ "hexu-events",
+ "hexu-memory-api",
+ "hexu-network",
+ "hexu-plugin-api",
+ "hexu-runner-api",
+ "hexu-turbopaseo",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+]
+
+[[package]]
+name = "hexu-domain"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "hexu-events"
+version = "0.1.0"
+dependencies = [
+ "tokio",
+]
+
+[[package]]
+name = "hexu-memory-api"
+version = "0.1.0"
+
+[[package]]
+name = "hexu-memory-plugin"
+version = "0.1.0"
+dependencies = [
+ "hexu-memory-api",
+]
+
+[[package]]
+name = "hexu-network"
+version = "0.1.0"
+dependencies = [
+ "futures-util",
  "rustls",
  "serde",
  "serde_json",
  "tokio",
  "tokio-tungstenite",
+]
+
+[[package]]
+name = "hexu-plugin-api"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "hexu-runner-api"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "hexu-turbopaseo"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "jiff",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

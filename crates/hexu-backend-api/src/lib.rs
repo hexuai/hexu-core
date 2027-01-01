@@ -1,22 +1,9 @@
 //! Shared routing for managed and direct connections. Process supervision belongs to the gateway.
-use crate::capability_scope::CapabilityScope;
+use hexu_auth::CapabilityScope;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, sync::Arc};
 
-#[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Origin {
-    pub backend: String,
-    pub host_id: String,
-}
-
-/// Pair native resource, request or subscription IDs with their stable origin.
-#[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub struct Scoped<T> {
-    #[serde(flatten)]
-    pub origin: Origin,
-    pub id: T,
-}
+pub use hexu_domain::{Origin, Scoped};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]

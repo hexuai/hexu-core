@@ -6,6 +6,11 @@ remains authoritative until its consumer migrates.
 
 ## Architecture and diagrams
 
+- [Workspace layout and migration gates](docs/development.md)
+- [CRIU checkpoint and restore](docs/subsystems/checkpoint.md)
+- [Plugin adapters and WASM](docs/subsystems/plugins.md)
+- [Always-on bots and service integrations](docs/subsystems/bots.md)
+- [Pluggable memory](plugins/memory/README.md) and [bot profiles](plugins/bots/README.md)
 - [System map, ownership, workers and events](docs/architecture.md)
 - [Paseo relay, Hexu relay, local access, SSH and Tailscale](docs/subsystems/connectivity.md)
 - [Execution environments and session migration](docs/subsystems/execution.md)
@@ -15,7 +20,7 @@ remains authoritative until its consumer migrates.
 
 | Feature | Contents |
 | --- | --- |
-| Always available | Backend routing, scoped IDs, event envelope, capability policy and CLI settings |
+| Always available | Backend routing, scoped IDs, event envelope, capability policy CLI settings, runner preflight and plugin discovery |
 | `projection` (default) | Snapshot and event replay from hexu-server using Tokio sync |
 | `network` (default) | Async WebSocket client and upgraded server sockets, rustls and WebPKI roots |
 | `paseo` | Paseo JSON models and request builders, TP1/TP3 client codecs, local stream headers |
@@ -71,7 +76,7 @@ Run these checks inside this checkout. The network test binds a loopback port.
 ```sh
 cargo test --locked --no-default-features
 cargo test --locked
-cargo test --locked --all-features
+cargo test --locked --workspace --all-features
 ```
 
 With sibling repositories, run `./scripts/check-sync.sh` for read-only drift

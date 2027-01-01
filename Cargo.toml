@@ -1,41 +1,60 @@
-[package]
-name = "hexu-core"
+[workspace]
+resolver = "3"
+members = [
+    "crates/hexu-memory-api",
+    "plugins/memory",
+    "crates/hexu-bot-api",
+    "crates/hexu-auth",
+    "crates/hexu-backend-api",
+    "crates/hexu-config",
+    "crates/hexu-domain",
+    "crates/hexu-plugin-api",
+    "crates/hexu-runner-api",
+    "crates/hexu-events",
+    "crates/hexu-network",
+    "crates/hexu-turbopaseo",
+]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
-publish = false
 
-[dependencies]
-jiff = { version = "1.1.1", optional = true }
-flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"], optional = true }
+[workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
+[package]
+name = "hexu-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+path = "crates/hexu-core/src/lib.rs"
+
 [features]
 default = ["network", "projection"]
-projection = ["dep:tokio", "tokio/sync"]
-paseo = ["dep:jiff", "dep:flate2"]
-network = ["dep:tokio-tungstenite", "dep:futures-util", "dep:rustls", "dep:tokio", "tokio/net"]
+projection = ["dep:hexu-events"]
+network = ["dep:hexu-network"]
+paseo = ["dep:hexu-turbopaseo"]
 
-[dependencies.tokio-tungstenite]
-version = "0.30"
-features = ["rustls-tls-webpki-roots"]
-optional = true
-
-[dependencies.rustls]
-version = "0.23"
-default-features = false
-features = ["ring", "std", "tls12"]
-optional = true
-
-[dependencies.futures-util]
-version = "0.3"
-features = ["sink"]
-optional = true
-
-[dependencies.tokio]
-version = "1"
-optional = true
+[dependencies]
+hexu-memory-api = { path = "crates/hexu-memory-api" }
+hexu-bot-api = { path = "crates/hexu-bot-api" }
+hexu-auth = { path = "crates/hexu-auth" }
+hexu-backend-api = { path = "crates/hexu-backend-api" }
+hexu-config = { path = "crates/hexu-config" }
+hexu-domain = { path = "crates/hexu-domain" }
+hexu-plugin-api = { path = "crates/hexu-plugin-api" }
+hexu-runner-api = { path = "crates/hexu-runner-api" }
+hexu-events = { path = "crates/hexu-events", optional = true }
+hexu-network = { path = "crates/hexu-network", optional = true }
+hexu-turbopaseo = { path = "crates/hexu-turbopaseo", optional = true }
 
 [dev-dependencies]
+serde_json.workspace = true
+futures-util = { version = "0.3", features = ["sink"] }
+tokio-tungstenite = "0.30"
 tokio = { version = "1", features = ["macros", "rt", "time"] }

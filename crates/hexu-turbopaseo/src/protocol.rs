@@ -21,6 +21,8 @@ pub enum WorkspaceNames {
 #[serde(rename_all = "camelCase")]
 pub struct ServerFeatures {
     #[serde(default)]
+    pub mcp_lifecycle: bool,
+    #[serde(default)]
     pub plugin_registry: bool,
     #[serde(default)]
     pub workspace_board: bool,
@@ -40,6 +42,8 @@ pub struct ServerFeatures {
     pub imperative_provider_switch: bool,
     #[serde(default)]
     pub agent_message_queue: bool,
+    #[serde(default)]
+    pub steer_queue_crud: bool,
     #[serde(default)]
     pub agent_history_search: bool,
     #[serde(default)]
@@ -81,6 +85,8 @@ pub struct ServerFeatures {
     #[serde(default)]
     pub daemon_status_rpc: bool,
     #[serde(default)]
+    pub daemon_accounts: bool,
+    #[serde(default)]
     pub terminals_survive_restart: bool,
     #[serde(default)]
     pub agents_survive_restart: bool,
@@ -97,6 +103,8 @@ pub struct ServerFeatures {
     /// Daemon exposes `controls` + `options` and `provider.controls.list.request`.
     #[serde(default)]
     pub provider_option_controls: bool,
+    #[serde(default)]
+    pub async_questions: bool,
     /// Daemon supports `agent.config.apply.request`.
     #[serde(default)]
     pub agent_config_apply: bool,
@@ -114,6 +122,18 @@ pub struct ServerFeatures {
     /// Daemon supports opt-in cross-host clipboard sync (`clipboard.sync.publish` / `clipboard.sync.update`).
     #[serde(default)]
     pub clipboard_sync: bool,
+    /// Daemon supports `fs.entry.create.request`, `fs.entry.rename.request` and `fs.entry.delete.request`.
+    #[serde(default)]
+    pub fs_entry_ops: bool,
+    /// Daemon supports `fs.entry.duplicate.request`.
+    #[serde(default)]
+    pub fs_entry_duplicate: bool,
+    /// Daemon supports `checkout.discard_changes.request`.
+    #[serde(default)]
+    pub checkout_discard_changes: bool,
+    /// Daemon supports `workspace.mark_unread.request`.
+    #[serde(default)]
+    pub workspace_mark_unread: bool,
     #[serde(default, deserialize_with = "read_turbopaseo_version")]
     pub turbopaseo: u8,
 }
@@ -208,6 +228,8 @@ pub struct DaemonConfig {
     pub workspace_sandbox: Option<WorkspaceSandboxSettings>,
     #[serde(default)]
     pub env_overrides: BTreeMap<String, String>,
+    /// What the host sets for each provider, passed on as it is written there.
+    pub providers: Value,
 }
 
 /// The change that gives agents the browser tools, or takes them away. `has_legacy` is whether the

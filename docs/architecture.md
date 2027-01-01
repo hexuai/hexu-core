@@ -7,6 +7,9 @@ builds today. The native backend, standalone Rust runner, Hexu relay and native
 mobile bindings below are proposals. Existing applications keep working during
 extraction.
 
+- [Linux checkpoint and restore](subsystems/checkpoint.md)
+- [Plugin SDK adapters and WASM guests](subsystems/plugins.md)
+- [Always-on bots and service integrations](subsystems/bots.md)
 - [Connection paths, relay ownership and SSH](subsystems/connectivity.md)
 - [Normalized execution and session migration](subsystems/execution.md)
 - [Agent Computer Use and the Desktop tab](subsystems/desktop.md)
@@ -55,6 +58,7 @@ access, relay compatibility, SSH, Tailscale and the gateway transition.
 | Repository | Owns |
 | --- | --- |
 | hexu | Product roadmap, release coordination, packaging and bundled plugins |
+| hexu-plugins | Community submissions, review and catalog. First-party implementations stay in hexu/plugins |
 | hexu-core | Shared domain and operation types, client, networking, protocol adapters, event contracts, runner API and bindings |
 | hexu-server | Public listeners, admission, managed backend lifecycle, routing, native services and optional recording |
 | hexu-backend | Native Rust implementation registered as `hexu`, agent orchestration, conversations, permissions, provider integrations and durable application data |
@@ -64,7 +68,7 @@ access, relay compatibility, SSH, Tailscale and the gateway transition.
 | ios, android | Native presentation, notifications, secure credential storage and app lifecycle |
 | hexu-cloud | Tenant provisioning, accounts and billing outside the session API |
 
-The shared code can start as modules. Split crates when dependency isolation or
+The shared code lives in a Cargo workspace. Split additional crates when dependency isolation or
 independent releases justify it. Keep the name `hexu-backend` for the native
 implementation. A host can embed the library without starting another daemon.
 
