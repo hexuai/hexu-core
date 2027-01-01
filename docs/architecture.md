@@ -9,6 +9,10 @@ builds today. The native backend, standalone Rust runner, Hexu relay and native
 mobile bindings below are proposals. Existing applications keep working during
 extraction.
 
+- [Code map and migration review](code-map.md)
+- [Event history, harnesses and learning](subsystems/history.md)
+- [Usage, pricing and projections](subsystems/usage.md)
+- [DeepSeek Harness built-in services](subsystems/deepseek.md)
 - [Plugin inspector, UI slots and remaining features](subsystems/surfaces.md)
 - [Shared data and packaging review](repository-review.md)
 - [Process placement, restart and isolation](subsystems/processes.md)
@@ -212,6 +216,8 @@ flowchart LR
   bus --> state["Snapshots and live clients"]
   bus --> plugins["Manager, plugins and automation"]
   bus --> record["Opt-in Parquet sink"]
+  bus --> history["Authorized history archive"]
+  history --> derived["Usage, evidence and compacted context"]
   bus --> other["Search, notifications, usage and diagnostics"]
 ```
 

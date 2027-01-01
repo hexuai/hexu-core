@@ -29,7 +29,7 @@ cargo test --locked -p hexu-storage-sqlite-plugin -p hexu-memory-plugin
 ```
 
 - [storage.records v1](../../crates/hexu-storage-api/src/lib.rs) has opaque
-  values, atomic single-key replacement, idempotent deletion and ordered
+  values, atomic create-if-absent and single-key replacement, idempotent deletion and ordered
   pages using an exclusive cursor. Tenant, namespace and key are separate
   fields. The trusted owner assigns partitions. They provide no authorization.
   A scan spanning pages has no snapshot guarantee.

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hexu · Repository map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;font:15px/1.55 system-ui,sans-serif;color:#1d3435}
+main{max-width:1440px;margin:auto;padding:3vw}header{color:#156957;font-size:13px;font-weight:650}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:10px 0 0}
+p{color:#546869;margin:4px 0 18px}section,details{background:white;border:1px solid #d6dfdc;border-radius:10px;padding:12px;overflow:auto}
+details{margin-bottom:16px}input,select,button{font:inherit;color:inherit;border:1px solid #acbcba;background:white;padding:9px;border-radius:6px;max-width:100%}
+button,summary{cursor:pointer}button:disabled{opacity:.45}button:hover:enabled{background:#ddf0e9}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{border-bottom:1px solid #e7ece9;padding:8px;vertical-align:top}
+th{background:#eff6f3}td:nth-child(2){font:13px/1.6 monospace;overflow-wrap:anywhere;min-width:240px}span{flex:1}code{font-size:13px}
+</style>
+<main><header>HEXU / ARCHITECTURE REVIEW</header><h1>Repository map</h1>
+<p id="counts"></p>
+<details><summary>Coverage and source revisions</summary><p>Local working files, including untracked non-ignored entries. Review tracks are assigned by path. Signals are text matches to help find shared responsibilities. A match can occur in a comment or test. Missing signals do not prove absence. File contents stay in the checkout.</p><pre></pre></details>
+<nav><select id="repo" aria-label="Repository"></select><select id="track" aria-label="Review track"></select><select id="type" aria-label="File type"></select><input type="search" placeholder="Filter by path, owner or signal" aria-label="Filter by text"></nav>
+<nav><span id="status" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></nav>
+<section><table><thead><tr><th>Repository</th><th>Path</th><th>Review track</th><th>Type</th><th>Lines</th><th>Signals</th></tr></thead><tbody></tbody></table></section></main>
+<script type="application/json" id="data">INDEX_DATA</script>
+<script>
+const {files,revisions,counts,owners}=JSON.parse(document.querySelector('#data').textContent);
+const el=id=>document.getElementById(id);
+const sum=key=>Object.values(counts).reduce((a,b)=>a+b[key],0).toLocaleString();
+el('counts').textContent=Object.keys(counts).length+' repositories · '+sum('paths')+' paths · '+sum('source')+' source and test files · '+sum('lines')+' lines scanned';
+document.querySelector('pre').textContent=Object.entries(revisions).map(([r,v])=>r.padEnd(16)+v+'   '+counts[r].paths+' paths').join('\n');
+function options(id,title,items){el(id).add(new Option(title,''));items.forEach(item=>el(id).add(new Option(item,item)))}
+options('repo','All repositories',Object.keys(counts));options('type','All types',[...new Set(files.map(row=>row[4]))].sort());options('track','All review tracks',owners.slice(1));
+let page=0,view=files;
+function render(){
+ const body=document.querySelector('tbody');body.replaceChildren();
+ const start=page*75,rows=view.slice(start,start+75);
+ for(const [repo,path,num,title,type,lines,hits] of rows){
+   const row=body.insertRow();
+   for(const text of [repo,path,num+' · '+title,type,lines||'–',hits])row.insertCell().textContent=text;
+ }
+ el('status').textContent=view.length?(start+1)+'–'+(start+rows.length)+' of '+view.length.toLocaleString()+' paths':'No matching files';
+ el('prev').disabled=!page;el('next').disabled=start+rows.length>=view.length;
+}
+function filter(){
+ const query=document.querySelector('input').value.toLowerCase();
+ view=files.filter(r=>(!el('repo').value||el('repo').value===r[0])&&(!el('track').value||el('track').value===r[3])&&(!el('type').value||el('type').value===r[4])&&r.join(' ').toLowerCase().includes(query));
+ page=0;render();
+}
+document.querySelectorAll('select,input').forEach(i=>i.oninput=filter);
+el('next').onclick=()=>{page++;render()};el('prev').onclick=()=>{page--;render()};render();
+</script></html>

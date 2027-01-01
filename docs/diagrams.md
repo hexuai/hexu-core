@@ -30,6 +30,10 @@ can move to another host or can only continue from conversation history.
 
 | Question | Diagram |
 | --- | --- |
+| Which code belongs to each plugin? | [Twenty review tracks](code-map.md) and [migration order](code-map.md#migration-order) |
+| How do we archive conversations from many sources? | [Harness and environment](subsystems/history.md#independent-adapters), [event ingest](subsystems/history.md#event-ingestion-and-preservation) and [learning](subsystems/history.md#long-term-retrieval-and-learning) |
+| How do we count cache hits and costs? | [Usage projections](subsystems/usage.md#from-observations-to-comparable-totals) |
+| What can we reuse from DSH? | [Bundle review](subsystems/deepseek.md#translate-the-useful-parts) |
 | What would disabling a plugin affect? | [Inspector](subsystems/surfaces.md#read-only-plugin-inspector) and [shared actions](subsystems/surfaces.md#one-operation-across-surfaces) |
 | Which processes run today and which should survive a restart? | [Current owners](subsystems/processes.md#what-runs-today) and [target host](subsystems/processes.md#target-host) |
 | Which features share databases and files? | [Existing readers and writers](repository-review.md#shared-state-across-current-processes), [working storage graph](subsystems/storage.md#runnable-plugin-graph) and [future APIs](subsystems/storage.md#provider-selection-beyond-records) |
@@ -47,6 +51,7 @@ can move to another host or can only continue from conversation history.
 
 | Operation | Diagram |
 | --- | --- |
+| Recover interrupted ingestion | [Source cursor and archive](subsystems/history.md#partial-import-and-recovery) |
 | Dispatch a guest action | [Server and DSH bridge](subsystems/plugins.md#server-dispatch-and-dsh-bridge) |
 | Restart a backend | [Worker reattachment](subsystems/processes.md#recovery-after-a-backend-restart) |
 | Migrate a database | [Single-owner cutover](subsystems/storage.md#cutover-for-one-owner) |
@@ -63,7 +68,8 @@ Mermaid sources live beside their respective specifications. Git keeps the
 original system diagrams at `a2a06cf` and the expanded bot, memory, checkpoint
 and plugin views at `310d20d`. Revision `d1c5e6b` added the overview and the
 registry lifecycle. The current maps cover shared data, storage providers,
-process boundaries and guest dispatch. Render any committed revision from the repository root
+process boundaries and guest dispatch at `5b86604`. Current diagrams add history,
+usage and the harness review. Render any committed revision from the repository root
 with Node.js and Mermaid CLI (`mmdc`) on PATH.
 
 ```sh

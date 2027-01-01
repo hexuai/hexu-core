@@ -1,6 +1,6 @@
 # Shared ownership review
 
-[Process map](subsystems/processes.md) · [Storage contracts](subsystems/storage.md) · [Migration gates](development.md#strangler-migration)
+[Code map and verification status](code-map.md) · [Process map](subsystems/processes.md) · [Storage contracts](subsystems/storage.md) · [Migration gates](development.md#strangler-migration)
 
 This read-only review covers the 12 local Git checkouts, the product
 [roadmap](https://github.com/hexuai/hexu/blob/main/docs/roadmap.md) and the

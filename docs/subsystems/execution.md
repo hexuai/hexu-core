@@ -4,7 +4,7 @@
 
 **Design target.** A user can select any session, agent and destination in
 one migration workflow. The planner must explain the best achievable continuity
-before changing anything. This is a proposed contract, not a feature available
+before changing anything. Binding and ownership types are staged in [the harness API](../../crates/hexu-backend-api/src/harness.rs). A live migration service remains unavailable
 in the current crate.
 
 ## One model for different owners

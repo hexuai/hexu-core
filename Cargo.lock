@@ -267,12 +267,14 @@ dependencies = [
  "hexu-config",
  "hexu-domain",
  "hexu-events",
+ "hexu-history-api",
  "hexu-memory-api",
  "hexu-network",
  "hexu-plugin-api",
  "hexu-runner-api",
  "hexu-storage-api",
  "hexu-turbopaseo",
+ "hexu-usage-api",
  "serde_json",
  "tokio",
  "tokio-tungstenite",
@@ -290,6 +292,28 @@ name = "hexu-events"
 version = "0.1.0"
 dependencies = [
  "tokio",
+]
+
+[[package]]
+name = "hexu-history-api"
+version = "0.1.0"
+dependencies = [
+ "hexu-backend-api",
+ "hexu-plugin-api",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "hexu-history-plugin"
+version = "0.1.0"
+dependencies = [
+ "hexu-history-api",
+ "hexu-plugin-api",
+ "hexu-storage-api",
+ "hexu-storage-sqlite-plugin",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]
@@ -394,6 +418,22 @@ dependencies = [
  "jiff",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "hexu-usage-api"
+version = "0.1.0"
+dependencies = [
+ "hexu-plugin-api",
+ "serde",
+]
+
+[[package]]
+name = "hexu-usage-plugin"
+version = "0.1.0"
+dependencies = [
+ "hexu-plugin-api",
+ "hexu-usage-api",
 ]
 
 [[package]]

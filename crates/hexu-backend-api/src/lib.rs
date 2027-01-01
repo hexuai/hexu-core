@@ -1,4 +1,5 @@
 //! Shared routing for managed and direct connections. Process supervision belongs to the gateway.
+pub mod harness;
 use hexu_auth::CapabilityScope;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, sync::Arc};

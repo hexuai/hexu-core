@@ -10,6 +10,8 @@ depends on this work. Build and test from the hexu-core checkout.
 | crates/hexu-domain, hexu-backend-api, hexu-auth | Origin and scoped IDs, routing, grants |
 | crates/hexu-events, hexu-network, hexu-config | Projections, WebSockets and shared settings |
 | crates/hexu-turbopaseo | Existing JSON models, TP1 and TP3 client codecs and local headers kept together for parity |
+| crates/hexu-history-api and plugins/history | [Source bindings, immutable event revisions and provenance](subsystems/history.md) |
+| crates/hexu-usage-api and plugins/usage | [Weighted token cache and pricing services](subsystems/usage.md) |
 | crates/hexu-memory-api, plugins/memory, memory-policy and memory-records | Scoped service, grant policy, record adapter and optional search contract |
 | plugins/inspector | [Registry snapshots, grant labels, impact and UI slot contracts](subsystems/surfaces.md) |
 | crates/hexu-storage-api and plugins/storage-sqlite | Engine-independent record contract and optional local SQLite provider |

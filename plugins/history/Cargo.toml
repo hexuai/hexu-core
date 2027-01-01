@@ -1,0 +1,16 @@
+[package]
+name = "hexu-history-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-history-api = { path = "../../crates/hexu-history-api" }
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }
+hexu-storage-api = { path = "../../crates/hexu-storage-api" }
+serde_json.workspace = true
+
+[dev-dependencies]
+hexu-storage-sqlite-plugin = { path = "../storage-sqlite" }
+tempfile = "3"

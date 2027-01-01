@@ -6,6 +6,7 @@ pub use hexu_config::{SETTINGS, Setting};
 pub use hexu_domain as domain;
 #[cfg(feature = "projection")]
 pub use hexu_events as projection;
+pub use hexu_history_api as history;
 pub use hexu_memory_api as memory;
 #[cfg(feature = "network")]
 pub use hexu_network as network;
@@ -14,3 +15,4 @@ pub use hexu_runner_api as runner;
 pub use hexu_storage_api as storage;
 #[cfg(feature = "paseo")]
 pub use hexu_turbopaseo::{paseo, protocol, tp3, turbopaseo};
+pub use hexu_usage_api as usage;

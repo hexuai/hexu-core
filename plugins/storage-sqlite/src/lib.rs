@@ -101,6 +101,16 @@ impl Embedded {
 }
 
 impl Records for Embedded {
+    fn insert_once(&self, p: &Partition, key: &str, value: &[u8]) -> io::Result<bool> {
+        self.run(|db| {
+            db.execute(
+                "INSERT INTO records(tenant,namespace,key,value) VALUES(?1,?2,?3,?4)
+             ON CONFLICT(tenant,namespace,key) DO NOTHING",
+                params![p.tenant, p.namespace, key, value],
+            )
+            .map(|count| count == 1)
+        })
+    }
     fn put(&self, p: &Partition, key: &str, value: &[u8]) -> io::Result<()> {
         self.run(|db| {
             db.execute(

@@ -8,6 +8,9 @@ remains authoritative until its consumer migrates.
 
 [Browse by detail level and revision](docs/diagrams.md)
 
+- [Code map and 20 migration reviews](docs/code-map.md)
+- [History, harnesses and learning](docs/subsystems/history.md) · [Usage and pricing](docs/subsystems/usage.md)
+- [DeepSeek Harness built-ins and design lessons](docs/subsystems/deepseek.md)
 - [Plugin inspector, UI slots and remaining features](docs/subsystems/surfaces.md)
 - [Review of shared dependencies across repositories](docs/repository-review.md)
 - [Current and planned process boundaries](docs/subsystems/processes.md)

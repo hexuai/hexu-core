@@ -1,0 +1,10 @@
+[package]
+name = "hexu-usage-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-usage-api = { path = "../../crates/hexu-usage-api" }
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }

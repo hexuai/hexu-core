@@ -20,6 +20,8 @@ pub struct Record {
 /// Atomic single-key replacement and idempotent deletion. No implicit
 /// transactions across calls, subscriptions, or cross-page snapshots.
 pub trait Records: Send + Sync {
+    /// Atomic create. Return false on an existing key without overwriting it.
+    fn insert_once(&self, partition: &Partition, key: &str, value: &[u8]) -> io::Result<bool>;
     fn put(&self, partition: &Partition, key: &str, value: &[u8]) -> io::Result<()>;
     fn get(&self, partition: &Partition, key: &str) -> io::Result<Option<Vec<u8>>>;
     fn remove(&self, partition: &Partition, key: &str) -> io::Result<()>;
