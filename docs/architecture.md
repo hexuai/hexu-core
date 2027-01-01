@@ -9,6 +9,10 @@ builds today. The native backend, standalone Rust runner, Hexu relay and native
 mobile bindings below are proposals. Existing applications keep working during
 extraction.
 
+- [Plugin inspector, UI slots and remaining features](subsystems/surfaces.md)
+- [Shared data and packaging review](repository-review.md)
+- [Process placement, restart and isolation](subsystems/processes.md)
+- [Storage providers and data ownership](subsystems/storage.md)
 - [Linux checkpoint and restore](subsystems/checkpoint.md)
 - [Plugin SDK adapters and WASM guests](subsystems/plugins.md)
 - [Always-on bots and service integrations](subsystems/bots.md)

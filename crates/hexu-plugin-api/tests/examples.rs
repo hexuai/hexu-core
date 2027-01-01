@@ -7,6 +7,17 @@ use std::{fs, path::Path};
 fn umbrella_examples() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../hexu/examples/plugins");
     for (name, client, server) in [
+        ("build-monitor", Some(Hexu), Some(TypeScript)),
+        (
+            "external-repo-starter/hexu-plugin",
+            Some(Hexu),
+            Some(TypeScript),
+        ),
+        ("focus-timer", Some(Paseo), Some(TypeScript)),
+        ("snippet-vault", Some(ManagerBridge), Some(TypeScript)),
+        ("workspace-checklist", Some(Hexu), Some(TypeScript)),
+        ("wasm-ui-rust", Some(Client::WasmV1), None),
+        ("wasm-server-c", None, Some(Server::WasmV1)),
         ("hexu-ui-notes", Some(Hexu), Some(TypeScript)),
         ("dual-client-bookmarks", Some(Hexu), Some(TypeScript)),
         ("paseo-notes", Some(Paseo), Some(TypeScript)),

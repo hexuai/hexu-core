@@ -1,0 +1,10 @@
+[package]
+name = "hexu-memory-policy-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-memory-api = { path = "../../crates/hexu-memory-api" }
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }

@@ -36,7 +36,7 @@ flowchart TB
   ingress --> inbox["Durable inbox and deduplication"]
   inbox --> dispatch["Thread routing and budgets"]
   dispatch --> worker["Resume agent or start worker"]
-  memory["Scoped Manager memory"] --> worker
+  memory["Shared scoped memory"] --> worker
   worker --> tools["Granted MCP tools or service adapter"]
   tools --> reads["Read and summarize"]
   tools --> proposal["Propose external change"]

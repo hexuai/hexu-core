@@ -1,0 +1,13 @@
+[package]
+name = "hexu-memory-records-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-memory-api = { path = "../../crates/hexu-memory-api" }
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }
+hexu-storage-api = { path = "../../crates/hexu-storage-api" }
+serde.workspace = true
+serde_json.workspace = true

@@ -10,9 +10,11 @@ depends on this work. Build and test from the hexu-core checkout.
 | crates/hexu-domain, hexu-backend-api, hexu-auth | Origin and scoped IDs, routing, grants |
 | crates/hexu-events, hexu-network, hexu-config | Projections, WebSockets and shared settings |
 | crates/hexu-turbopaseo | Existing JSON models, TP1 and TP3 client codecs and local headers kept together for parity |
-| crates/hexu-memory-api and plugins/memory | Scoped storage, optional search index and staged service |
+| crates/hexu-memory-api, plugins/memory, memory-policy and memory-records | Scoped service, grant policy, record adapter and optional search contract |
+| plugins/inspector | [Registry snapshots, grant labels, impact and UI slot contracts](subsystems/surfaces.md) |
+| crates/hexu-storage-api and plugins/storage-sqlite | Engine-independent record contract and optional local SQLite provider |
 | crates/hexu-bot-api | Bot identity, scoped memory, worker targets, tool bindings, delivery keys and channel contracts |
-| crates/hexu-runner-api, hexu-plugin-api | Checkpoint eligibility, plugin metadata, scoped service plans and lifecycle checks |
+| crates/hexu-runner-api, hexu-plugin-api | Checkpoint eligibility, plugin metadata, scoped service plans, native catalog and guest role bindings |
 | crates/hexu-protocol, hexu-client, hexu-bindings | Reserved boundaries pending extraction |
 | adapters/paseo, ghostex, orca, openmausbot | Reserved backend adapter directories |
 
@@ -23,6 +25,9 @@ repository hexu-plugins contains the submission process. Existing application,
 gateway, mobile, distribution and plugin trees keep their layout.
 
 ## Strangler migration
+
+Use the [repository review](repository-review.md) to identify readers and the
+[process map](subsystems/processes.md) to identify lifetime and ownership.
 
 1. Select one operation, one consuming repo and one rollback owner. Record
    its current behavior, fixtures, expected failures and compatibility range.

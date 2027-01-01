@@ -11,5 +11,6 @@ pub use hexu_memory_api as memory;
 pub use hexu_network as network;
 pub use hexu_plugin_api as plugin;
 pub use hexu_runner_api as runner;
+pub use hexu_storage_api as storage;
 #[cfg(feature = "paseo")]
 pub use hexu_turbopaseo::{paseo, protocol, tp3, turbopaseo};

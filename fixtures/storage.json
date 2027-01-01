@@ -1,0 +1,22 @@
+{
+  "pins": ["acl"],
+  "instances": [
+    { "id": "inspector", "plugin": "inspector", "provides": { "inspection.report": 1 } },
+    { "id": "operator", "plugin": "example-client", "needs": { "inspection.report": { "version": 1 } } },
+    { "id": "acl", "plugin": "memory-policy", "provides": { "memory.access": 1 } },
+    { "id": "notes", "plugin": "storage-sqlite", "provides": { "storage.records": 1 } },
+    { "id": "cache", "plugin": "storage-sqlite", "provides": { "storage.records": 1 } },
+    {
+      "id": "documents", "plugin": "memory-records",
+      "needs": { "storage.records": { "version": 1, "provider": "notes" } },
+      "provides": { "memory.store": 1 }
+    },
+    {
+      "id": "memory", "plugin": "memory",
+      "needs": { "memory.access": { "version": 1 }, "memory.store": { "version": 1 } },
+      "provides": { "memory": 1 }
+    },
+    { "id": "assistant", "plugin": "example-client", "needs": { "memory": { "version": 1 }, "channel": { "version": 1, "optional": true } } },
+    { "id": "preview", "plugin": "example-client", "needs": { "storage.records": { "version": 1, "provider": "cache" } } }
+  ]
+}

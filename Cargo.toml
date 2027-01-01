@@ -3,6 +3,11 @@ resolver = "3"
 members = [
     "crates/hexu-memory-api",
     "plugins/memory",
+    "plugins/inspector",
+    "plugins/memory-policy",
+    "plugins/storage-sqlite",
+    "plugins/memory-records",
+    "crates/hexu-storage-api",
     "crates/hexu-bot-api",
     "crates/hexu-auth",
     "crates/hexu-backend-api",
@@ -42,6 +47,7 @@ paseo = ["dep:hexu-turbopaseo"]
 
 [dependencies]
 hexu-memory-api = { path = "crates/hexu-memory-api" }
+hexu-storage-api = { path = "crates/hexu-storage-api" }
 hexu-bot-api = { path = "crates/hexu-bot-api" }
 hexu-auth = { path = "crates/hexu-auth" }
 hexu-backend-api = { path = "crates/hexu-backend-api" }

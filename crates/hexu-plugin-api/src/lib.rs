@@ -10,5 +10,8 @@ pub struct PluginRequirements {
     pub capabilities: BTreeSet<String>,
 }
 pub mod adapters;
+pub mod guest;
+pub mod host;
 pub mod lifecycle;
 pub mod registry;
+pub mod surfaces;

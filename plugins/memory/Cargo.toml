@@ -7,3 +7,13 @@ publish = false
 
 [dependencies]
 hexu-memory-api = { path = "../../crates/hexu-memory-api" }
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }
+
+[dev-dependencies]
+hexu-inspector-plugin = { path = "../inspector" }
+hexu-memory-policy-plugin = { path = "../memory-policy" }
+hexu-storage-sqlite-plugin = { path = "../storage-sqlite" }
+hexu-memory-records-plugin = { path = "../memory-records" }
+hexu-storage-api = { path = "../../crates/hexu-storage-api" }
+serde_json.workspace = true
+tempfile = "3"

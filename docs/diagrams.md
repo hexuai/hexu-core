@@ -18,6 +18,8 @@ flowchart TB
   agents --> hosted["Provider-managed environments"]
   gateway --> services["Scoped services and plugins"]
   services --> bots["Manager, Bots and Memory"]
+  services --> adapters["UI and server plugin adapters"]
+  services --> storage["Storage providers by data owner"]
 ```
 
 A client can talk to a managed gateway or a supported daemon directly.
@@ -28,6 +30,10 @@ can move to another host or can only continue from conversation history.
 
 | Question | Diagram |
 | --- | --- |
+| What would disabling a plugin affect? | [Inspector](subsystems/surfaces.md#read-only-plugin-inspector) and [shared actions](subsystems/surfaces.md#one-operation-across-surfaces) |
+| Which processes run today and which should survive a restart? | [Current owners](subsystems/processes.md#what-runs-today) and [target host](subsystems/processes.md#target-host) |
+| Which features share databases and files? | [Existing readers and writers](repository-review.md#shared-state-across-current-processes), [working storage graph](subsystems/storage.md#runnable-plugin-graph) and [future APIs](subsystems/storage.md#provider-selection-beyond-records) |
+| How do Paseo, DSH and WASM coexist? | [UI and server adapters](subsystems/plugins.md#ui-and-server-adapters) |
 | Where does a request go? | [Clients, gateway and backends](architecture.md#how-a-session-reaches-a-process) |
 | Which parts can we migrate independently? | [Shared libraries](architecture.md#repository-boundaries) |
 | How does a paired client connect? | [Local, SSH, Tailscale and relay routes](subsystems/connectivity.md#connection-paths) |
@@ -41,6 +47,9 @@ can move to another host or can only continue from conversation history.
 
 | Operation | Diagram |
 | --- | --- |
+| Dispatch a guest action | [Server and DSH bridge](subsystems/plugins.md#server-dispatch-and-dsh-bridge) |
+| Restart a backend | [Worker reattachment](subsystems/processes.md#recovery-after-a-backend-restart) |
+| Migrate a database | [Single-owner cutover](subsystems/storage.md#cutover-for-one-owner) |
 | Validate a profile, mount services and drain tasks | [Registry lifecycle](subsystems/plugins.md#registry-lifecycle) |
 | Recover a running session | [Worker survival](architecture.md#process-survival) and [execution states](subsystems/execution.md#execution-states) |
 | Move an agent to another environment | [Continuity choices](subsystems/execution.md#moving-between-agents-and-environments), [cutover](subsystems/execution.md#cutover-and-recovery) and [CRIU restore](subsystems/checkpoint.md#durable-suspend-and-exclusive-activation) |
@@ -52,8 +61,9 @@ can move to another host or can only continue from conversation history.
 
 Mermaid sources live beside their respective specifications. Git keeps the
 original system diagrams at `a2a06cf` and the expanded bot, memory, checkpoint
-and plugin views at `310d20d`. Current diagrams include the overview and the
-registry lifecycle. Render any committed revision from the repository root
+and plugin views at `310d20d`. Revision `d1c5e6b` added the overview and the
+registry lifecycle. The current maps cover shared data, storage providers,
+process boundaries and guest dispatch. Render any committed revision from the repository root
 with Node.js and Mermaid CLI (`mmdc`) on PATH.
 
 ```sh

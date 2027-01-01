@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hexu · Plugin inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;font:15px/1.55 system-ui,sans-serif;color:#1d3435}
+main{max-width:1100px;margin:auto;padding:4vw}header{display:flex;gap:12px;align-items:center;color:#156957;font-size:13px;font-weight:650}
+header:before{content:"";width:12px;height:12px;background:currentColor;transform:rotate(45deg)}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.04em;margin:10px 0 0}h2{font-size:25px;margin:0;overflow-wrap:anywhere}
+h3{font-size:14px;margin:22px 0 8px;border-top:1px solid #dae2de;padding-top:16px}
+p{color:#546869;margin:4px 0 20px}section{background:white;border:1px solid #d6dfdc;display:grid;grid-template-columns:34% 1fr;border-radius:12px;overflow:hidden}
+aside{border-right:1px solid #d6dfdc}article{padding:26px;min-width:0;overflow-wrap:anywhere}nav{max-height:67vh;overflow:auto}
+input,button{font:inherit;color:inherit}input{margin:14px;width:calc(100% - 28px);border:1px solid #acbcba;padding:9px;border-radius:6px}
+button{cursor:pointer;background:none;border:none;text-align:left;padding:0;color:#096651;text-decoration:underline}
+nav button{display:block;padding:12px 18px;border-top:1px solid #e7ece9;text-decoration:none;width:100%;overflow-wrap:anywhere;color:inherit}
+button:hover{background:#eff6f3}nav [aria-pressed=true]{background:#ddf0e9;box-shadow:inset 4px 0 #12715b}
+small{display:block;color:#536c69;font-size:13px}b{font-weight:650}.flag{float:right;color:#90530c;font-size:12px;font-weight:650}
+.line{padding:5px 0}.hint{background:#f6f7f5;padding:13px;border-radius:6px}code{font-size:14px}
+@media(max-width:650px){section{display:block}aside{border-right:none;border-bottom:1px solid #d6dfdc}nav{max-height:274px}article{padding:18px}}
+</style>
+<main><header>HEXU / OPERATOR SNAPSHOT</header><h1>Plugin inspector</h1><p id="counts"></p>
+<section><aside><input id="search" type="search" aria-label="Filter plugins" placeholder="Find an instance or service"><nav aria-label="Instances"></nav></aside>
+<article aria-live="polite"></article></section>
+<p>Read-only snapshot. Check the live host again before making changes.</p></main>
+<script id="data" type="application/json">REPORT_DATA</script>
+<script>
+const {instances,impact}=JSON.parse(document.querySelector('#data').textContent);
+const nav=document.querySelector('nav'),panel=document.querySelector('article'),search=document.querySelector('input');
+const node=(parent,tag,text,cls='')=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el};
+const count=instances.filter(i=>!impact[i.id].can_unload).length;
+document.querySelector('#counts').textContent=instances.length+' instances · '+count+' blocked from unloading · '+instances.filter(i=>i.draining).length+' draining';
+const byId=new Map(instances.map(i=>[i.id,i]));
+let selected=instances.find(i=>!i.pinned&&impact[i.id].review_order.length>1)||instances[0];
+function link(parent,id){
+  if(!byId.has(id)){node(parent,'span',id);return}
+  node(parent,'button',id).onclick=()=>{selected=byId.get(id);search.value='';render();nav.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest'})};
+}
+function render(){
+  nav.replaceChildren();panel.replaceChildren();
+  for(const i of instances){
+    if(![i.id,i.plugin,...Object.keys(i.needs),...Object.keys(i.provides)].join(' ').toLowerCase().includes(search.value.toLowerCase()))continue;
+    const b=node(nav,'button','');b.setAttribute('aria-pressed',String(i===selected));
+    node(b,'span',i.draining?'Draining':i.pinned?'Pinned':impact[i.id].can_unload?'':'In use','flag');
+    node(b,'b',i.id);node(b,'small',i.plugin);b.onclick=()=>{selected=i;render();nav.querySelector('[aria-pressed=true]').focus()};
+  }
+  if(!nav.childElementCount)node(nav,'div','No matches','hint');
+  if(!selected)return;
+  const i=selected,m=impact[i.id];
+  node(panel,'h2',i.id);node(panel,'small',i.plugin+' · '+(i.draining?'Draining':'Active'));
+  node(panel,'h3',m.can_unload?'No current unload blockers':'Unload blocked');
+  const box=node(panel,'div','','hint');
+  if(i.pinned)node(box,'div','Pinned by the operator');
+  if(i.leases)node(box,'div','Active leases · '+i.leases);
+  function group(parent,label,list){
+    if(!list.length)return;
+    const row=node(parent,'div',label+'  ','line');
+    list.forEach((id,j)=>{if(j)row.append(' → ');link(row,id)});
+  }
+  group(box,'Required by',m.required_by);group(box,'Review first',m.review_order);
+  if(m.can_unload)node(box,'div','No pin, active lease or required consumer.');
+  group(panel,'Optional consumers',m.optional_by);
+  node(panel,'h3','Provided services');
+  node(panel,'code',Object.entries(i.provides).map(([k,v])=>k+' v'+v).join(', ')||'None');
+  node(panel,'h3','Dependencies');
+  if(!Object.keys(i.needs).length)node(panel,'span','None');
+  for(const [name,n] of Object.entries(i.needs)){
+    const row=node(panel,'div',name+' v'+n.version+' · '+(n.optional?'optional':'required')+' · ','line');
+    if(n.provider)link(row,n.provider);
+    if(!n.available)row.append(' unavailable');
+  }
+  node(panel,'h3','Reported grants');
+  node(panel,'div',i.grants===null?'Not reported by the host':i.grants.join(', ')||'None');
+}
+search.oninput=render;render();
+const current=nav.querySelector('[aria-pressed=true]');
+if(current)nav.scrollTop=Math.max(0,current.offsetTop-nav.offsetTop-nav.clientHeight+current.offsetHeight);
+</script></html>

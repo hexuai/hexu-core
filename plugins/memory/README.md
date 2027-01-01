@@ -31,5 +31,8 @@ flowchart LR
   preserve provenance and revisions, verify scoped exports and switch a single
   namespace under an exclusive lease. Keep the old store available for rollback
   without accepting competing writes. Preserve Manager RPCs during the move.
-- The prototype injects storage, index and access implementations. Production
-  engines, plugin discovery, durable repair and Manager cutover are pending.
+- The [runnable deployment](../../docs/subsystems/storage.md#runnable-plugin-graph)
+  binds a grant policy, memory service and record adapter to a selected
+  provider. The host configures one graph per authorization scope. Automatic
+  routing by namespace, durable policy storage, index repair and Manager
+  cutover remain pending. The current adapter stores key, text and source.

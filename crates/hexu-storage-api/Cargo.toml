@@ -1,0 +1,9 @@
+[package]
+name = "hexu-storage-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-plugin-api = { path = "../hexu-plugin-api" }

@@ -41,7 +41,7 @@ pub struct Entry {
     pub source: String,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Ord, PartialOrd)]
 pub enum Action {
     Read,
     Remember,
@@ -66,4 +66,39 @@ pub trait SearchIndex {
     fn candidates(&self, scope: &Scope, query: &str, limit: usize) -> io::Result<Vec<String>>;
     fn upsert(&mut self, scope: &Scope, entry: &Entry) -> io::Result<()>;
     fn remove(&mut self, scope: &Scope, key: &str) -> io::Result<()>;
+}
+
+/// Shared bindings for native plugins. The store and index may be single-writer engines.
+pub mod services {
+    use super::*;
+    use hexu_plugin_api::host::Contract;
+    use std::sync::Mutex;
+
+    pub type Policy = dyn Access + Send + Sync;
+    pub type Storage = Mutex<Box<dyn Store + Send>>;
+    pub type Index = Mutex<Box<dyn SearchIndex + Send>>;
+    pub const ACCESS: Contract<Policy> = Contract::new("memory.access", 1);
+    pub const STORE: Contract<Storage> = Contract::new("memory.store", 1);
+    pub const INDEX: Contract<Index> = Contract::new("memory.index", 1);
+    pub const MEMORY: Contract<dyn Service> = Contract::new("memory", 1);
+
+    #[derive(Debug, PartialEq, Eq)]
+    pub enum Write {
+        Committed,
+        IndexRepairRequired,
+    }
+
+    /// The host supplies the authenticated principal, never a model-generated ID.
+    pub trait Service: Send + Sync {
+        fn remember(&self, principal: &str, scope: &Scope, entry: Entry) -> io::Result<Write>;
+        fn forget(&self, principal: &str, scope: &Scope, key: &str) -> io::Result<Write>;
+        fn list(&self, principal: &str, scope: &Scope, limit: usize) -> io::Result<Vec<Entry>>;
+        fn recall(
+            &self,
+            principal: &str,
+            scope: &Scope,
+            query: &str,
+            limit: usize,
+        ) -> io::Result<Vec<Entry>>;
+    }
 }

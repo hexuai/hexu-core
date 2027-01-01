@@ -1,0 +1,11 @@
+[package]
+name = "hexu-inspector-plugin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hexu-plugin-api = { path = "../../crates/hexu-plugin-api" }
+serde.workspace = true
+serde_json.workspace = true

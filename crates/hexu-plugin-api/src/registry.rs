@@ -244,6 +244,7 @@ impl Plan {
             order,
         } = self;
         let mut registry = Registry {
+            instances,
             active,
             bindings,
             order,
@@ -252,7 +253,7 @@ impl Plan {
             leases: BTreeMap::new(),
         };
         for id in &registry.order {
-            let instance = &instances[id];
+            let instance = &registry.instances[id];
             let required: BTreeMap<_, _> = registry.bindings[id]
                 .iter()
                 .filter(|(name, _)| !instance.needs[*name].optional)
@@ -281,6 +282,7 @@ pub enum LeaseError {
 pub struct Lease(Arc<()>);
 
 pub struct Registry<T> {
+    instances: BTreeMap<String, Instance>,
     order: Vec<String>,
     bindings: BTreeMap<String, BTreeMap<String, String>>,
     handles: BTreeMap<String, T>,
@@ -353,6 +355,7 @@ impl<T> Registry<T> {
             return false;
         }
         self.active.remove(id);
+        self.instances.remove(id);
         self.leases.remove(id);
         self.draining.remove(id);
         self.handles.remove(id);
@@ -366,5 +369,78 @@ impl<T> Drop for Registry<T> {
         for id in self.order.iter().rev() {
             self.handles.remove(id);
         }
+    }
+}
+
+/// Owned metadata for an authorized operator. Excludes handles, resource
+/// names, configuration, paths, payloads and credentials.
+#[derive(Debug, serde::Serialize)]
+pub struct InstanceStatus {
+    pub id: String,
+    pub plugin: String,
+    pub provides: BTreeMap<String, NonZeroU32>,
+    pub needs: BTreeMap<String, BindingStatus>,
+    pub pinned: bool,
+    pub draining: bool,
+    pub leases: usize,
+    /// Host-filtered capability labels. None means unknown or withheld.
+    pub grants: Option<BTreeSet<String>>,
+}
+
+#[derive(Debug, serde::Serialize)]
+pub struct BindingStatus {
+    pub version: NonZeroU32,
+    pub optional: bool,
+    pub provider: Option<String>,
+    pub available: bool,
+}
+
+impl<T> Registry<T> {
+    /// Only expose to a caller authorized for this whole registry scope.
+    /// This snapshot cannot authorize an action. Recheck before unloading.
+    pub fn inspect(
+        &self,
+        mut grants: impl FnMut(&str) -> Option<BTreeSet<String>>,
+    ) -> Vec<InstanceStatus> {
+        self.order
+            .iter()
+            .filter_map(|id| {
+                let instance = self.instances.get(id)?;
+                let needs = instance
+                    .needs
+                    .iter()
+                    .map(|(name, need)| {
+                        let provider = self.bindings[id].get(name).cloned();
+                        let available = provider.as_ref().is_some_and(|p| {
+                            self.active.contains_key(p) && !self.draining.contains(p)
+                        });
+                        (
+                            name.clone(),
+                            BindingStatus {
+                                version: need.version,
+                                optional: need.optional,
+                                provider,
+                                available,
+                            },
+                        )
+                    })
+                    .collect();
+                Some(InstanceStatus {
+                    id: id.clone(),
+                    plugin: instance.plugin.clone(),
+                    provides: instance.provides.clone(),
+                    needs,
+                    pinned: self.active[id].pinned,
+                    draining: self.draining.contains(id),
+                    leases: self.leases.get(id).map_or(0, |items| {
+                        items
+                            .values()
+                            .filter(|weak| weak.strong_count() > 0)
+                            .count()
+                    }),
+                    grants: grants(id),
+                })
+            })
+            .collect()
     }
 }

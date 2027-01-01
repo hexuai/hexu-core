@@ -8,12 +8,9 @@ pub struct Memory<'a> {
     pub index: Option<&'a mut dyn SearchIndex>,
 }
 
-/// A committed write must not be replayed if a secondary index needs repair.
-#[derive(Debug, PartialEq, Eq)]
-pub enum Write {
-    Committed,
-    IndexRepairRequired,
-}
+pub use hexu_memory_api::services::Write;
+mod plugin;
+pub use plugin::MemoryPlugin;
 
 impl Memory<'_> {
     fn check(&self, principal: &str, scope: &Scope, action: Action) -> io::Result<()> {
