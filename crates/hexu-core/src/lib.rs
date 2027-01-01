@@ -10,6 +10,8 @@ pub use hexu_history_api as history;
 pub use hexu_memory_api as memory;
 #[cfg(feature = "network")]
 pub use hexu_network as network;
+#[cfg(feature = "origin")]
+pub use hexu_origin as origin;
 pub use hexu_plugin_api as plugin;
 pub use hexu_runner_api as runner;
 pub use hexu_storage_api as storage;

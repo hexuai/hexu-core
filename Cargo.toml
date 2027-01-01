@@ -21,10 +21,12 @@ members = [
     "crates/hexu-runner-api",
     "crates/hexu-events",
     "crates/hexu-network",
+    "crates/hexu-origin",
     "crates/hexu-turbopaseo",
 ]
 
 [workspace.package]
+license = "GPL-2.0-only"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.89"
@@ -36,6 +38,7 @@ serde_json = "1"
 [package]
 name = "hexu-core"
 version.workspace = true
+license.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 publish = false
@@ -47,6 +50,7 @@ path = "crates/hexu-core/src/lib.rs"
 default = ["network", "projection"]
 projection = ["dep:hexu-events"]
 network = ["dep:hexu-network"]
+origin = ["dep:hexu-origin"]
 paseo = ["dep:hexu-turbopaseo"]
 
 [dependencies]
@@ -63,6 +67,7 @@ hexu-plugin-api = { path = "crates/hexu-plugin-api" }
 hexu-runner-api = { path = "crates/hexu-runner-api" }
 hexu-events = { path = "crates/hexu-events", optional = true }
 hexu-network = { path = "crates/hexu-network", optional = true }
+hexu-origin = { path = "crates/hexu-origin", optional = true }
 hexu-turbopaseo = { path = "crates/hexu-turbopaseo", optional = true }
 
 [dev-dependencies]

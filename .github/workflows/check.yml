@@ -1,0 +1,35 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cargo fmt --all --check
+      - name: Deterministic reconnect simulation
+        run: cargo test --locked -p hexu-core --no-default-features --test dst
+      - run: cargo test --locked --workspace --all-features
+
+  anneal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: cargo install --locked cargo-anneal@0.2.0-alpha.19
+      - run: cargo anneal setup </dev/null
+      - name: Verify the public origin transport rule
+        run: |
+          mkdir -p target
+          cargo anneal verify --request crates/hexu-origin/anneal.json --receipt-out target/origin-receipt.json

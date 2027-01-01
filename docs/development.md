@@ -1,12 +1,13 @@
 # Parallel development and migration
 
 The root Cargo package keeps the existing dependency path. Its library lives
-in `crates/hexu-core` and re-exports the public modules. No existing product
-depends on this work. Build and test from the hexu-core checkout.
+in `crates/hexu-core` and re-exports the public modules. Build and test from
+the hexu-core checkout.
 
 | Workspace path | Status |
 | --- | --- |
-| crates/hexu-core | Public facade with network, projection and paseo features |
+| crates/hexu-core | Public facade with network, origin, projection and paseo features |
+| crates/hexu-origin | Public gateway URL validation used by hexu-server at startup |
 | crates/hexu-domain, hexu-backend-api, hexu-auth | Origin and scoped IDs, routing, grants |
 | crates/hexu-events, hexu-network, hexu-config | Projections, WebSockets and shared settings |
 | crates/hexu-turbopaseo | Existing JSON models, TP1 and TP3 client codecs and local headers kept together for parity |
@@ -28,6 +29,13 @@ gateway, mobile, distribution and plugin trees keep their layout.
 
 ## Strangler migration
 
+The first consumer is the server's `ListenerConfig`. It reads
+`HEXU_GATEWAY_PUBLIC_URL`, calls `hexu_origin::parse_public_origin` and keeps
+its existing configuration errors, bind address and logging. The server pins
+the standalone crate by Git revision. It needs neither a sibling checkout
+nor the full core dependency graph. Revert the consumer commit to restore
+the previous parser. No data migration or daemon state change is involved.
+
 Use the [repository review](repository-review.md) to identify readers and the
 [process map](subsystems/processes.md) to identify lifetime and ownership.
 
@@ -42,6 +50,9 @@ Use the [repository review](repository-review.md) to identify readers and the
    Remove the old path and its drift check only after stable deployment.
 
 ## Checks
+
+See [testing](testing.md) for deterministic simulation and the scoped
+transport policy proof.
 
 Run `cargo fmt --all --check`, `cargo test --workspace --all-features --locked`
 and `cargo test -p hexu-core --no-default-features --locked`. Use the

@@ -2,7 +2,8 @@
 
 Shared Rust contracts for hexu-server, hexu-cli, hexu-ui and future iOS and
 Android clients. This is a staging repository. Each existing implementation
-remains authoritative until its consumer migrates.
+remains authoritative until its consumer migrates. Licensed under
+[GPL-2.0-only](LICENSE).
 
 ## Architecture and diagrams
 
@@ -32,6 +33,7 @@ remains authoritative until its consumer migrates.
 | Always available | Backend routing, scoped IDs, event envelope, capability policy, CLI settings, runner preflight, plugin discovery, dependency resolution, memory and storage contracts |
 | `projection` (default) | Snapshot and event replay from hexu-server using Tokio sync |
 | `network` (default) | Async WebSocket client and upgraded server sockets, rustls and WebPKI roots |
+| `origin` | Public gateway URL validation and normalization, also available as the standalone `hexu-origin` crate |
 | `paseo` | Paseo JSON models and request builders, TP1/TP3 client codecs, local stream headers |
 
 A gateway can use `default-features = false, features = ["projection"]` to
@@ -79,6 +81,8 @@ After negotiation, decode session JSON as `paseo::Frame` or use one
 Compare parsed subscription JSON with [the portable fixture](fixtures/workspaces.json).
 
 ## Verify and migrate
+
+[Reproduce the reconnect simulation and verify the origin policy with Anneal](docs/testing.md)
 
 Run these checks inside this checkout. The network test binds a loopback port.
 
