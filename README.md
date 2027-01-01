@@ -1,64 +1,83 @@
 # hexu-core
 
-Shared Rust code and portable contract examples for hexu-server, hexu-ui,
-hexu-cli and future native iOS and Android clients. Each current implementation
-remains authoritative until its consumer migrates. Nothing depends on core yet.
+Shared Rust contracts for hexu-server, hexu-cli, hexu-ui and future iOS and
+Android clients. This is a staging repository. Each existing implementation
+remains authoritative until its consumer migrates.
 
-## Build and test
+## Choosing features
 
-Run `cargo build --locked` and `cargo test --locked` in this checkout alone.
+| Feature | Contents |
+| --- | --- |
+| Always available | Backend routing, scoped IDs, event envelope, capability policy and CLI settings |
+| `projection` (default) | Snapshot and event replay from hexu-server using Tokio sync |
+| `network` (default) | Async WebSocket client and upgraded server sockets, rustls and WebPKI roots |
+| `paseo` | Paseo JSON models and request builders, TP1/TP3 client codecs, local stream headers |
 
-- `Frame` decodes JSON session envelopes. Route handshake and binary frames
-  separately. Message fields are open-ended so clients can read new event types.
-- `workspace_subscription` follows `hexu-ui/src/protocol.rs`'s
-  `build_fetch_workspaces`. Compare parsed JSON against
-  [the request fixture](fixtures/workspaces.json) in Rust, Swift or Kotlin.
-  The example ID is arbitrary. Request correlation follows `hexu-cli/src/ws.rs`.
-- `SETTINGS` exposes [CLI settings](shared/settings.json) in source order.
-  Defaults are strings. Clients should decide which settings to expose locally.
+A gateway can use `default-features = false, features = ["projection"]` to
+avoid pulling in client sockets or Paseo. A native client with its own socket
+can enable only `paseo`. No Swift or Kotlin bridge has been selected.
 
-## Keeping copies in sync
+## Routing across backends
 
-With sibling checkouts, run `./scripts/check-sync.sh`. It reports differences
-and exits nonzero on drift or missing files. It never writes to a checkout.
-It compares the CLI settings catalog, CLI and UI Standard Paseo notices,
-and server and UI TurboPaseo fixture scripts. Add `--include-ui-settings`
-to compare the UI test snapshot too. At import it lacked `directory-shadows`.
+The [gateway roadmap](https://github.com/hexuai/hexu/blob/main/docs/roadmap.md)
+and [adapter research](https://github.com/hexuai/hexu/blob/main/docs/research/daemon-adapters.md)
+describe the target architecture. The adapter handshake is an internal model.
+Existing Paseo clients keep their wire handshake and pairing identity.
 
-Review differences before copying updates into this repo. For protocol changes,
-check the two Rust sources above manually and update the fixture and tests together.
-To verify server-to-client binary examples with Bun and a sibling hexu-paseo checkout, run
+1. Authenticate the connection and verify the stable host ID in the host application.
+   Register an adapter handle in one `backend::Routes` per caller or tenant.
+   Use a stable backend key across upgrades. Never derive identity from a socket address.
+2. Key resources, requests and subscriptions with `Scoped`, which combines
+   backend, host ID and the native ID. Resolve the capability from the operation
+   in trusted code. Call `route` with the current scope on every dispatch.
+   Missing and unrecognized capabilities are unsupported.
+3. Keep the returned connection token with pending work. Call `accepts` with
+   the reply or event origin before applying it. After reconnecting, discard old
+   replies and subscriptions. Never replay mutations without deduplication guarantees.
+4. Authorize and redact events before fan-out. Use one `projection::Projection`
+   per origin and access scope. Subscribe for an atomic snapshot and live receiver.
+   Resubscribe on lag, revision mismatch or reconnect. Projection revisions are
+   local to that instance and independent from source event sequence numbers.
+
+The gateway owns process supervision, admission, private transports and managed
+backend switching. Adapters translate operations and normalize events. The
+library does not launch daemons, persist credentials, record payloads or perform
+a service handoff. See [routing tests](tests/backend.rs) for concurrent examples.
+
+## Connecting a Paseo client
+
+Use `network::connect` or wrap an upgraded stream in `network::Socket`.
+Use authenticated secure connections for remote hosts. The application owns
+timeouts, credentials, relay protection and reconnection.
+
+Send `paseo::hello` with explicitly supported capabilities. The larger
+`paseo::protocol::build_ui_hello` assumes the full UI feature set.
+After negotiation, decode session JSON as `paseo::Frame` or use one
+`paseo::turbopaseo::TurbopaseoClientSession` per connection. The
+`tp3` module handles local five-byte stream headers separately.
+Compare parsed subscription JSON with [the portable fixture](fixtures/workspaces.json).
+
+## Verify and migrate
+
+Run these checks inside this checkout. The network test binds a loopback port.
 
 ```sh
-out=$(mktemp -d)
-bun scripts/tp-wire-fixture.ts write "$out"
-cmp "$out/tp1.bin" ../hexu-ui/testdata/tp1.bin
-cmp "$out/tp3.bin" ../hexu-ui/testdata/tp3.bin
+cargo test --locked --no-default-features
+cargo test --locked
+cargo test --locked --all-features
 ```
 
-## Migrating one contract at a time
+With sibling repositories, run `./scripts/check-sync.sh` for read-only drift
+checks. Unmodified snapshots are compared directly. For adapted files,
+`scripts/upstream.sha256` tracks the original sources. Review changes before
+refreshing hashes. Local edits expose the server scope parser, parameterize UI
+identity and compression support, reuse the workspace builder and adapt codec tests.
+Add `--include-ui-settings` to compare the UI fixture against the CLI catalog.
+At import the UI fixture lacked `directory-shadows`.
 
-Start with a parity test in the adopting client. Pin a core revision, switch
-one call site, then remove the duplicate and its sync check once core owns it.
-Keep reconnect policy, credentials and presentation in the apps. Native clients
-can use the JSON examples before choosing a Rust bridge.
+Run `./scripts/check-wire.sh` with Bun and a sibling hexu-paseo checkout to
+compare daemon fixtures and decode Rust client messages in TypeScript.
 
-## Networking
-
-The default `network` feature provides Tokio WebSockets. Use
-`network::connect` for a client or wrap an upgraded server stream in
-`network::Socket`. Secure connections use rustls with WebPKI roots.
-The application sets timeouts, handles reconnects and supplies credentials.
-Use `wss://` for remote connections. The network test binds a loopback port.
-
-Build the initial JSON with `hello`, add app-specific fields, send it with
-`Socket::send_json` and process the daemon handshake before subscribing.
-Only advertise capabilities the caller implements. Match incoming
-`network::Message` values before decoding session text. Binary messages
-remain available for negotiated codecs.
-
-With `default-features = false`, consumers can use their own transport.
-The session types, settings and five-byte local TP3 header codec remain
-available. The header layout and 32 MiB limit follow
-`hexu-ui/src/daemon_socket.rs`. Payload compression and delta sync still
-live in the existing implementations.
+For each migration, add a parity test in the adopting repository, pin a core
+revision, switch one call site and retire its duplicate and sync check when
+core takes ownership.

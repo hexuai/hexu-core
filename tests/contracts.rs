@@ -1,4 +1,8 @@
-use hexu_core::{Frame, SETTINGS, workspace_subscription};
+#![cfg(feature = "paseo")]
+use hexu_core::{
+    SETTINGS,
+    paseo::{Frame, workspace_subscription},
+};
 use serde_json::{Value, json};
 use std::collections::HashSet;
 
@@ -53,9 +57,9 @@ fn catalog_has_unique_keys_and_optional_paths() {
 #[test]
 fn mobile_hello_does_not_advertise_unrequested_capabilities() {
     for os in ["ios", "android"] {
-        let hello = hexu_core::hello(
+        let hello = hexu_core::paseo::hello(
             "device",
-            hexu_core::ClientType::Mobile,
+            hexu_core::paseo::ClientType::Mobile,
             os,
             Default::default(),
         );

@@ -1,10 +1,6 @@
 #![cfg(feature = "network")]
 use futures_util::SinkExt;
-use hexu_core::{
-    Frame,
-    network::{Message, Socket, connect},
-    workspace_subscription,
-};
+use hexu_core::network::{Message, Socket, connect};
 use tokio::{
     net::TcpListener,
     time::{Duration, timeout},
@@ -26,8 +22,8 @@ async fn loopback_session_ping_binary_and_close() {
                 .into_text()
                 .unwrap();
             assert_eq!(
-                serde_json::from_str::<Frame>(&text).unwrap(),
-                workspace_subscription("req")
+                serde_json::from_str::<serde_json::Value>(&text).unwrap(),
+                serde_json::json!({"requestId":"req"})
             );
             socket.0.send(Message::Ping(vec![7].into())).await.unwrap();
             assert_eq!(
@@ -39,7 +35,7 @@ async fn loopback_session_ping_binary_and_close() {
         });
         let mut client = connect(&url).await.unwrap();
         client
-            .send_json(&workspace_subscription("req"))
+            .send_json(&serde_json::json!({"requestId":"req"}))
             .await
             .unwrap();
         assert!(matches!(
