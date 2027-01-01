@@ -8,3 +8,31 @@ publish = false
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+[features]
+default = ["network"]
+network = ["dep:tokio-tungstenite", "dep:futures-util", "dep:rustls", "dep:tokio"]
+
+[dependencies.tokio-tungstenite]
+version = "0.30"
+features = ["rustls-tls-webpki-roots"]
+optional = true
+
+[dependencies.rustls]
+version = "0.23"
+default-features = false
+features = ["ring", "std", "tls12"]
+optional = true
+
+[dependencies.futures-util]
+version = "0.3"
+features = ["sink"]
+optional = true
+
+[dependencies.tokio]
+version = "1"
+features = ["net"]
+optional = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt", "time"] }

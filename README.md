@@ -40,5 +40,25 @@ cmp "$out/tp3.bin" ../hexu-ui/testdata/tp3.bin
 
 Start with a parity test in the adopting client. Pin a core revision, switch
 one call site, then remove the duplicate and its sync check once core owns it.
-Keep socket lifetimes, credentials and presentation in the apps. Native clients
+Keep reconnect policy, credentials and presentation in the apps. Native clients
 can use the JSON examples before choosing a Rust bridge.
+
+## Networking
+
+The default `network` feature provides Tokio WebSockets. Use
+`network::connect` for a client or wrap an upgraded server stream in
+`network::Socket`. Secure connections use rustls with WebPKI roots.
+The application sets timeouts, handles reconnects and supplies credentials.
+Use `wss://` for remote connections. The network test binds a loopback port.
+
+Build the initial JSON with `hello`, add app-specific fields, send it with
+`Socket::send_json` and process the daemon handshake before subscribing.
+Only advertise capabilities the caller implements. Match incoming
+`network::Message` values before decoding session text. Binary messages
+remain available for negotiated codecs.
+
+With `default-features = false`, consumers can use their own transport.
+The session types, settings and five-byte local TP3 header codec remain
+available. The header layout and 32 MiB limit follow
+`hexu-ui/src/daemon_socket.rs`. Payload compression and delta sync still
+live in the existing implementations.

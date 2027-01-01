@@ -49,3 +49,34 @@ fn catalog_has_unique_keys_and_optional_paths() {
             .any(|s| s.path.as_deref() == Some("daemon.git.useUgit"))
     );
 }
+
+#[test]
+fn mobile_hello_does_not_advertise_unrequested_capabilities() {
+    for os in ["ios", "android"] {
+        let hello = hexu_core::hello(
+            "device",
+            hexu_core::ClientType::Mobile,
+            os,
+            Default::default(),
+        );
+        assert_eq!(
+            hello,
+            json!({"type":"hello","clientId":"device","protocolVersion":1,
+            "clientType":"mobile","clientInfo":{"platform":os},"capabilities":{}})
+        );
+    }
+}
+
+#[test]
+fn local_frame_headers_are_bounded_and_little_endian() {
+    use hexu_core::tp3::*;
+    assert_eq!(encode(Kind::Binary, 513).unwrap(), [2, 1, 2, 0, 0]);
+    assert_eq!(decode([4, 0, 0, 0, 0]).unwrap(), (Kind::Close, 0));
+    assert_eq!(
+        decode(encode(Kind::RawBinary, MAX_FRAME_BYTES).unwrap()).unwrap(),
+        (Kind::RawBinary, MAX_FRAME_BYTES)
+    );
+    assert!(encode(Kind::Text, usize::MAX).is_err());
+    assert!(decode([1, 1, 0, 0, 2]).is_err());
+    assert!(decode([0; 5]).is_err());
+}

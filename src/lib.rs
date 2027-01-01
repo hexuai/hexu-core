@@ -55,3 +55,32 @@ pub fn workspace_subscription(request_id: &str) -> Frame {
         },
     }
 }
+
+#[cfg(feature = "network")]
+pub mod network;
+
+pub mod tp3;
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub enum ClientType {
+    Cli,
+    Mobile,
+}
+
+/// Common v1 handshake. Callers add optional authentication and resume fields.
+pub fn hello(
+    client_id: &str,
+    client_type: ClientType,
+    platform: &str,
+    capabilities: Map<String, Value>,
+) -> Value {
+    serde_json::json!({
+        "type": "hello",
+        "clientId": client_id,
+        "clientType": client_type,
+        "protocolVersion": 1,
+        "clientInfo": {"platform": platform},
+        "capabilities": capabilities,
+    })
+}
