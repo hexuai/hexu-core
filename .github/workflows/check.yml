@@ -32,4 +32,4 @@ jobs:
       - name: Verify the public origin transport rule
         run: |
           mkdir -p target
-          cargo anneal verify --request crates/hexu-origin/anneal.json --receipt-out target/origin-receipt.json
+          cargo anneal verify --request plugins/origin/anneal.json --receipt-out target/origin-receipt.json

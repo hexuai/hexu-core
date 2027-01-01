@@ -33,7 +33,7 @@ remains authoritative until its consumer migrates. Licensed under
 | Always available | Backend routing, scoped IDs, event envelope, capability policy, CLI settings, runner preflight, plugin discovery, dependency resolution, memory and storage contracts |
 | `projection` (default) | Snapshot and event replay from hexu-server using Tokio sync |
 | `network` (default) | Async WebSocket client and upgraded server sockets, rustls and WebPKI roots |
-| `origin` | Public gateway URL validation and normalization, also available as the standalone `hexu-origin` crate |
+| `origin` | The [public origin contract](crates/hexu-origin/src/lib.rs). Hosts register the [built-in validator](plugins/origin/src/lib.rs) separately |
 | `paseo` | Paseo JSON models and request builders, TP1/TP3 client codecs, local stream headers |
 
 A gateway can use `default-features = false, features = ["projection"]` to

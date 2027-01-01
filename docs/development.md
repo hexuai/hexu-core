@@ -7,7 +7,7 @@ the hexu-core checkout.
 | Workspace path | Status |
 | --- | --- |
 | crates/hexu-core | Public facade with network, origin, projection and paseo features |
-| crates/hexu-origin | Public gateway URL validation used by hexu-server at startup |
+| crates/hexu-origin, plugins/origin | Required public origin contract and built-in gateway validation plugin |
 | crates/hexu-domain, hexu-backend-api, hexu-auth | Origin and scoped IDs, routing, grants |
 | crates/hexu-events, hexu-network, hexu-config | Projections, WebSockets and shared settings |
 | crates/hexu-turbopaseo | Existing JSON models, TP1 and TP3 client codecs and local headers kept together for parity |
@@ -29,12 +29,15 @@ gateway, mobile, distribution and plugin trees keep their layout.
 
 ## Strangler migration
 
-The first consumer is the server's `ListenerConfig`. It reads
-`HEXU_GATEWAY_PUBLIC_URL`, calls `hexu_origin::parse_public_origin` and keeps
-its existing configuration errors, bind address and logging. The server pins
-the standalone crate by Git revision. It needs neither a sibling checkout
-nor the full core dependency graph. Revert the consumer commit to restore
-the previous parser. No data migration or daemon state change is involved.
+The first consumer is the server's `ListenerConfig`. The server pins the
+gateway instance, which requires [gateway.public-origin v1](../crates/hexu-origin/src/lib.rs).
+The host registers the [built-in provider](../plugins/origin/src/lib.rs) in
+its trusted catalog. An absent or incompatible service fails startup. The
+dependency prevents unloading the provider while the gateway is active.
+The server reads `HEXU_GATEWAY_PUBLIC_URL` and keeps its existing errors,
+bind address and logging. It pins the contract, plugin API and provider to
+one Git revision. Reverting the server integration restores its old parser
+without a data migration.
 
 Use the [repository review](repository-review.md) to identify readers and the
 [process map](subsystems/processes.md) to identify lifetime and ownership.

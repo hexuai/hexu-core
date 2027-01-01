@@ -403,6 +403,16 @@ dependencies = [
 name = "hexu-origin"
 version = "0.1.0"
 dependencies = [
+ "hexu-plugin-api",
+ "url",
+]
+
+[[package]]
+name = "hexu-origin-plugin"
+version = "0.1.0"
+dependencies = [
+ "hexu-origin",
+ "hexu-plugin-api",
  "url",
 ]
 

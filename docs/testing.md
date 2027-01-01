@@ -20,7 +20,7 @@ actual transport and process behavior to integration tests.
 ## Public gateway origins
 
 ```sh
-cargo test --locked -p hexu-origin
+cargo test --locked -p hexu-origin-plugin
 (cd ../hexu-server && cargo test --locked -p hexu-server public_url)
 ```
 
@@ -38,16 +38,16 @@ on Linux x86-64. The verifier and its Lean toolchain are development tools.
 cargo install --locked cargo-anneal@0.2.0-alpha.19
 cargo anneal setup </dev/null
 mkdir -p target
-cargo anneal verify --request crates/hexu-origin/anneal.json --receipt-out target/origin-receipt.json
+cargo anneal verify --request plugins/origin/anneal.json --receipt-out target/origin-receipt.json
 ```
 
 Require exit code zero and a verified selected unit for `permits_transport`.
-The [request](../crates/hexu-origin/anneal.json) compiles the production
-[policy module](../crates/hexu-origin/src/policy.rs) in isolation.
-The [specification](../crates/hexu-origin/proof/Spec.lean) requires termination
+The [request](../plugins/origin/anneal.json) compiles the production
+[policy module](../plugins/origin/src/policy.rs) in isolation.
+The [specification](../plugins/origin/proof/Spec.lean) requires termination
 and the expected return value for all 16 Boolean inputs. Port zero is always
 rejected. Otherwise HTTPS is accepted, and HTTP requires loopback.
-The [proof](../crates/hexu-origin/proof/Proof.lean) checks the captured Rust
+The [proof](../plugins/origin/proof/Proof.lean) checks the captured Rust
 function against those cases. Review the receipt's assumptions on each run.
 Anneal is experimental. URL syntax, host classification, conversion to the
 four flags and the rest of the server remain outside this proof.
