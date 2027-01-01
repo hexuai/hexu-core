@@ -1,0 +1,10 @@
+{
+  "type": "session",
+  "message": {
+    "type": "fetch_workspaces_request",
+    "requestId": "example-1",
+    "includeBackground": false,
+    "page": { "limit": 200 },
+    "subscribe": {}
+  }
+}
