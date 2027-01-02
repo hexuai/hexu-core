@@ -7,6 +7,8 @@ by this design.
 
 ## Connection paths
 
+The diagram shows the target topology. Today the managed gateway forwards loopback TCP and supervises the backend. The Paseo worker maintains the paired relay connection. Core defines contracts and does not open either listener.
+
 ```mermaid
 flowchart TB
   client["Hexu desktop, CLI or mobile"] --> select["Configured host and allowed routes"]
