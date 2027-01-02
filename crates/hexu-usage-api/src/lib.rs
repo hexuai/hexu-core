@@ -1,5 +1,7 @@
 //! Project one authoritative observation per request attempt.
 //! Keep original fields in history. Missing counters remain unknown.
+pub mod budget;
+
 use hexu_plugin_api::host::Contract;
 use serde::{Deserialize, Serialize};
 
