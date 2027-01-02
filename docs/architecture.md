@@ -1,4 +1,4 @@
-# Hexu architecture
+# Hexu Core architecture
 
 [Diagrams by detail level](diagrams.md) · [Implementation status](development.md)
 
@@ -26,38 +26,16 @@ extraction.
 
 ## How a session reaches a process
 
-Solid arrows show runtime relationships. Dotted arrows show shared code.
-The client can use a managed gateway or a directly configured adapter.
+Start with the requested operation and check the selected endpoint's capabilities.
+A transport that connects successfully can still lack support for the operation.
 
 ```mermaid
-flowchart TB
-  desktop["hexu-ui and hexu-cli"] --> client["Headless client"]
-  mobile["iOS and Android"] --> bindings["Swift and Kotlin bindings"] --> client
-  web["Web and SDK clients"] --> client
-  core["hexu-core libraries"] -.-> client
-  core -.-> gateway
-  core -.-> native
-  core -.-> runner
-  client --> routes["Local IPC, LAN, Tailscale, SSH or Hexu relay"]
-  routes --> gateway["hexu-server"]
-  client --> direct["Direct adapter"]
-  direct --> external["External daemon"]
-  client --> relay["Paseo pairing and relay"]
-  relay --> paseo["Paseo or hexu-paseo"]
-  gateway --> router["Admission and backend routing"]
-  router --> native["hexu-backend"]
-  router --> paseo
-  router --> others["Ghostex, Orca.dev, OpenMausBot and custom adapters"]
-  gateway --> supervisor["Managed process supervision"]
-  supervisor --> native
-  supervisor --> paseo
-  native --> runner["hexu-runner"]
-  native --> managed["Provider-managed execution"]
-  native --> desktopService["Desktop sessions and Computer Use"]
-  client -->|Authorized viewer| desktopService
-  paseo --> workers["Existing Paseo workers"]
-  router --> events["Authorized event streams"]
-  events --> consumers["Clients, Manager, plugins and recording"]
+flowchart LR
+  request["Client operation"] --> policy["Capability and grant checks"]
+  policy -->|Supported| route["Resolve endpoint"]
+  policy -->|Denied| error["Typed error"]
+  route --> adapter["Protocol adapter"]
+  adapter --> transport["Selected transport"]
 ```
 
 See [connections and relay ownership](subsystems/connectivity.md) for direct
@@ -65,18 +43,10 @@ access, relay compatibility, SSH, Tailscale and the gateway transition.
 
 ## Repository boundaries
 
-| Repository | Owns |
-| --- | --- |
-| hexu | Product roadmap, release coordination, packaging and bundled plugins |
-| hexu-plugins | Community submissions, review and catalog. First-party implementations stay in hexu/plugins |
-| hexu-core | Shared domain and operation types, client, networking, protocol adapters, event contracts, runner API and bindings |
-| hexu-server | Public listeners, admission, managed backend lifecycle, routing, native services and optional recording |
-| hexu-backend | Native Rust implementation registered as `hexu`, agent orchestration, conversations, permissions, provider integrations and durable application data |
-| hexu-runner | Process ownership, PTYs, execution environments, resource controls, worker recovery and replay |
-| hexu-paseo | Existing enhanced daemon, pairing, protocol extensions and surviving workers during migration |
-| hexu-ui, hexu-cli | Desktop presentation and CLI commands, installation and host integrations |
-| ios, android | Native presentation, notifications, secure credential storage and app lifecycle |
-| hexu-cloud | Tenant provisioning, accounts and billing outside the session API |
+Core provides portable contracts, codecs and policy. The embedding application
+owns credentials, sockets, process lifecycle and UI. A backend implements the
+operations it advertises. A runner reports which execution controls it applied.
+Linking a Core crate starts no listener or worker.
 
 The shared code lives in a Cargo workspace. Split additional crates when dependency isolation or
 independent releases justify it. Keep the name `hexu-backend` for the native

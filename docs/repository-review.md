@@ -89,7 +89,7 @@ owner to consult before migrating a reader or writer.
 | hexu-core · `crates/hexu-network`, `hexu-plugin-api`, `hexu-storage-api` | Socket wrappers do not cover client trust, session resumption or replay policy. A registry binding does not confer a grant. A record API cannot replace transactional stores. Keep parity checks until each consumer switches |
 | hexu-backend · `sessions/mod.rs` and `storage/` | The staged generation check needs durable compare-and-switch plus external fencing. Keep logical identity independent of worker PID, host migration and backend handles |
 | hexu-runner · `recovery/mod.rs`, `journal/` and `terminal-worker/` | Transition checks require real durable evidence. Test stale workers, replay gaps, crash during restore and shared PTY blockers before claiming process continuity |
-| hexu-cloud · private control plane | Keep hosted identity, provisioning and billing separate from device pairing, worker grants and local cost estimates. No private deployment data belongs in shared fixtures |
+| Hosted access | Keep device pairing separate from hosted access. Use synthetic fixtures |
 | hexu-plugins · `CONTRIBUTING.md` | Community review, installation, granting capabilities and activation are separate. Require a reproducible build, declared data use and tests per SDK role |
 | brand · `README.md` and `logo/` | Keep original design assets and generated variants together. Distribute versioned assets to consumers at build time |
 | site · `brand-source.json` and `build.ts` | Website brand pins, plugin cards, installer source and platform release selection are distribution inputs. Check artifact availability, pinned assets and links independently of runtime plugin availability |
