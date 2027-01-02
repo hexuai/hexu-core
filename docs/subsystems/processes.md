@@ -92,7 +92,7 @@ to a host. It does not transfer agent ownership.
 | Runner | One supervisor per execution host and isolation scope, independent of backend restart. Process, sandbox and resource adapters inside it. VM monitor and container runtime outside | Rediscover workers, validate identity and generation. Never kill a job based on PID alone |
 | Agent, terminal and background job | Independent agent host per recoverable tree. Terminal worker owns PTY handles, resize, replay and input. PTY is an OS primitive. A dedicated terminal worker can live inside a checkpoint tree. Promote a detached job to an independent worker when needed | Restart the control plane without replacing the tree. A reboot needs durable restore or logical continuation |
 | CRIU and VM checkpoints | Privilege-limited helper per operation, outside the captured tree. Checkpoint storage is a separate capability | Quiesce, fence, stage and restore stopped. Activate one generation. Reconcile uncertain ownership before resuming |
-| Hosted service | Private control plane, external identity provider and isolated tenant hosts. Keep account, billing and provisioning processes outside customer session workers | A local-only installation has no cloud dependency. Provider outages never authorize duplicate paid jobs |
+| Hosted service | Keep local operation independent of hosted access | An outage never authorizes duplicate paid jobs |
 
 ## Recovery after a backend restart
 

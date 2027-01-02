@@ -1,30 +1,23 @@
-# Hexu architecture diagrams
+# Hexu Core diagrams
 
-Use these maps to move from the product to a specific runtime decision.
+Use these maps to move from a Core operation to a specific runtime decision.
 The diagrams describe the target architecture. The [workspace inventory](development.md)
 tracks implemented modules. The existing apps still run independently.
 
 ## Level 1 · System overview
 
 ```mermaid
-flowchart TB
-  user["Desktop, terminal, web and mobile"] --> client["Shared client"]
-  client --> gateway["Managed Hexu gateway"]
-  client --> direct["Direct backend connection"]
-  gateway --> backend["Selected backend"]
-  direct --> backend
-  backend --> agents["Agents, workspaces and terminals"]
-  agents --> owned["Hexu workers"]
-  agents --> hosted["Provider-managed environments"]
-  gateway --> services["Scoped services and plugins"]
-  services --> bots["Manager, Bots and Memory"]
-  services --> adapters["UI and server plugin adapters"]
-  services --> storage["Storage providers by data owner"]
+flowchart LR
+  caller["Caller"] --> operation["Typed operation"]
+  operation --> contracts["Service contract"]
+  contracts --> implementation["Adapter"]
+  implementation --> result["Typed result"]
+  result --> projection["Client state"]
 ```
 
-A client can talk to a managed gateway or a supported daemon directly.
-The service that owns execution determines whether a job survives restarts,
-can move to another host or can only continue from conversation history.
+See [connection policy](subsystems/connectivity.md) for route selection and
+[Core boundaries](architecture.md#repository-boundaries) for the responsibilities
+of the host application.
 
 ## Level 2 · Components and ownership
 
